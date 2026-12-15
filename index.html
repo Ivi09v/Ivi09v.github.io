@@ -1,0 +1,401 @@
+<!--
+  =============================================================================
+  Archivo: index.html
+  Proyecto: Sistema de Gestión Ciudadana (COPACI · Granjas Guadalupe)
+  Autor: Vanessa Aguilar (Grupo 502)
+  Propósito: Estructura semántica principal del portal ciudadano, paneles por
+             rol y ventanas modales de acceso, reportes y constancias.
+  =============================================================================
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5c192a">
+  <meta name="description" content="Portal de Gestión Ciudadana de Granjas Guadalupe.">
+  <title>COPACI | Granjas Guadalupe</title>
+  <link rel="icon" type="image/svg+xml" href="img/icono-portal.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/validaciones.js" defer></script>
+</head>
+<body>
+  <!-- Arcos decorativos laterales de la identidad visual -->
+  <div class="bg-arches" aria-hidden="true">
+    <svg class="arch-cluster arch-left" viewBox="0 0 260 640" fill="none">
+      <path d="M-40 -10 V110 C-40 165 60 165 60 110 V-10" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+      <path d="M-20 260 C-20 205 60 205 60 260 V640 H-20 Z" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+      <path d="M-30 335 C-30 285 45 285 45 335 V640 H-30 Z" fill="#ebd4cc" fill-opacity="0.45"/>
+      <path d="M22 440 C22 395 92 395 92 440 V640 H22 Z" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.2"/>
+      <path d="M72 560 C72 518 148 518 148 560 V640 H72 Z" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+      <path d="M90 582 C90 548 142 548 142 582 V640 H90 Z" fill="#ebd4cc" fill-opacity="0.38"/>
+    </svg>
+    <svg class="arch-cluster arch-right" viewBox="0 0 260 640" fill="none">
+      <path d="M190 -10 V110 C190 165 290 165 290 110 V-10" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+      <path d="M180 265 C180 205 275 205 275 265 V640 H180 Z" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.2"/>
+      <path d="M210 310 C210 260 280 260 280 310 V640 H210 Z" fill="#ebd4cc" fill-opacity="0.45"/>
+      <path d="M136 455 C136 408 202 408 202 455 V640 H136 Z" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.2"/>
+      <path d="M168 532 C168 485 245 485 245 532 V640 H168 Z" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.2"/>
+      <path d="M112 582 C112 548 168 548 168 582 V640 H112 Z" fill="#ebd4cc" fill-opacity="0.38"/>
+    </svg>
+  </div>
+
+  <!-- Encabezado principal del portal -->
+  <header class="site-header">
+    <div class="header-container">
+      <a class="brand" href="#inicio" aria-label="COPACI, ir al inicio">
+        <img src="img/COPACIlogo.png" alt="" class="logo-img" width="44" height="44">
+        <span class="brand-copy">
+          <strong>COPACI</strong>
+          <small>Granjas Guadalupe</small>
+        </span>
+      </a>
+
+      <!-- Barra de navegación mostrada tras iniciar sesión -->
+      <nav id="navegacion-principal" class="main-nav hidden" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#contenedor-servicios">Trámites y reportes</a>
+        <a href="#contenedor-tabla">Historial</a>
+      </nav>
+
+      <!-- Estado de la sesión activa y cierre de sesión -->
+      <div class="session-controls">
+        <div class="session-status" aria-live="polite">
+          <svg class="user-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+          </svg>
+          <span id="sesion-status">Invitado</span>
+        </div>
+        <button class="btn-logout hidden" id="btn-cerrar-sesion" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal de la aplicación -->
+  <main id="inicio">
+    <section class="hero-section">
+      <span class="eyebrow">PORTAL DE GESTIÓN CIUDADANA</span>
+      <h1>Tu comunidad, <span>en buenas manos.</span></h1>
+      <p>Realiza trámites y reporta servicios públicos de Granjas Guadalupe</p>
+
+      <div class="login-actions" id="zona-login-principal" role="group" aria-label="Acceso al portal">
+        <button class="btn btn-primary" id="btn-portal-ingreso" type="button">Iniciar sesión</button>
+        <button class="btn btn-outline" id="btn-portal-registro" type="button">Registrarme como vecino</button>
+      </div>
+    </section>
+
+    <!-- Tarjetas de trámites y reportes para ciudadanos autenticados -->
+    <section class="menu-grid hidden" id="contenedor-servicios" aria-label="Servicios ciudadanos">
+      <article class="service-card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        </div>
+        <span class="card-kicker">TRÁMITES</span>
+        <h2>Constancia domiciliaria</h2>
+        <p>Solicita un comprobante para acreditar tu residencia en la comunidad.</p>
+        <button class="btn btn-primary" id="btn-abrir-constancia" type="button">Tramitar constancia</button>
+      </article>
+
+      <article class="service-card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+        </div>
+        <span class="card-kicker">SERVICIOS PÚBLICOS</span>
+        <h2>Reporte ciudadano</h2>
+        <p>Informa sobre baches, alumbrado y otras necesidades de tu comunidad.</p>
+        <button class="btn btn-primary" id="btn-abrir-reporte" type="button">Crear reporte</button>
+      </article>
+    </section>
+
+    <!-- Comprobante digital generado tras solicitar una constancia -->
+    <section class="panel-card receipt-card hidden" id="contenedor-comprobante" aria-labelledby="receipt-title">
+      <div class="receipt-heading">
+        <span class="eyebrow">COPACI · GRANJAS GUADALUPE</span>
+        <h2 id="receipt-title">Comprobante de trámite digital</h2>
+        <p>Conserva los datos de tu solicitud.</p>
+      </div>
+
+      <dl class="receipt-details">
+        <div>
+          <dt>Folio único</dt>
+          <dd id="comp-folio"></dd>
+        </div>
+        <div>
+          <dt>Solicitante</dt>
+          <dd id="comp-nombre"></dd>
+        </div>
+        <div>
+          <dt>Dirección registrada</dt>
+          <dd id="comp-direccion"></dd>
+        </div>
+        <div>
+          <dt>Fecha de expedición</dt>
+          <dd id="comp-fecha"></dd>
+        </div>
+        <div>
+          <dt>Motivo</dt>
+          <dd id="comp-motivo"></dd>
+        </div>
+        <div>
+          <dt>Estatus</dt>
+          <dd><span class="badge badge-pendiente">Pendiente de firma</span></dd>
+        </div>
+      </dl>
+
+      <div class="receipt-bottom">
+        <div class="signature">
+          <span></span>
+          <small>Firma del solicitante</small>
+        </div>
+        <div class="stamp">
+          SELLO COPACI
+          <strong>GRANJAS GUADALUPE</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" id="btn-cerrar-comprobante" type="button">Cerrar comprobante</button>
+    </section>
+
+    <!-- Panel administrativo exclusivo para gestionar integrantes COPACI -->
+    <section class="panel-card table-section hidden" id="panel-integrantes" aria-labelledby="titulo-integrantes">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ADMINISTRACIÓN DEL COMITÉ</span>
+          <h2 id="titulo-integrantes">Integrantes de COPACI</h2>
+          <p class="panel-description">Registra, actualiza o da de baja las cuentas del comité.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-nuevo-integrante" type="button">+ Agregar integrante</button>
+      </div>
+
+      <div class="table-container" role="region" aria-label="Integrantes de COPACI" tabindex="0">
+        <table class="management-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-integrantes-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Historial de solicitudes y reportes filtrados según el rol -->
+    <section class="panel-card table-section hidden" id="contenedor-tabla" aria-labelledby="titulo-tabla-dinamico">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SEGUIMIENTO</span>
+          <h2 id="titulo-tabla-dinamico">Historial de solicitudes</h2>
+        </div>
+        <label class="filter-wrap" for="filtroEstado">
+          Filtrar por estado
+          <select id="filtroEstado" class="filter-select">
+            <option value="Todos">Todos los estados</option>
+            <option value="Pendiente">Pendientes</option>
+            <option value="Atendido">Atendidos</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-container" role="region" aria-label="Tabla de solicitudes" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>Usuario</th>
+              <th>Tipo</th>
+              <th>Descripción / detalles</th>
+              <th>Ubicación</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th class="col-accion-copaci">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-solicitudes-body"></tbody>
+        </table>
+      </div>
+      <p class="table-hint">En pantallas pequeñas, desliza la tabla hacia los lados para consultar toda la información.</p>
+    </section>
+  </main>
+
+  <!-- Ventana modal de registro vecinal -->
+  <div class="modal-overlay" id="modalRegistro" aria-hidden="true">
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="registro-title">
+      <button class="modal-close" type="button" aria-label="Cerrar" data-close-modal="modalRegistro" data-reset-form="formRegistro">×</button>
+      <span class="eyebrow">NUEVA CUENTA</span>
+      <h2 id="registro-title">Registro de vecino</h2>
+      <p class="modal-intro">Completa tus datos para acceder al portal.</p>
+
+      <form id="formRegistro">
+        <div class="form-group">
+          <label for="regNombre">Nombre completo</label>
+          <input type="text" id="regNombre" autocomplete="name" placeholder="Ej. Juan Pérez López" required>
+        </div>
+        <div class="form-group">
+          <label for="regDireccion">Dirección / calle y número</label>
+          <input type="text" id="regDireccion" autocomplete="street-address" placeholder="Ej. Av. Juárez #24" required>
+        </div>
+        <div class="form-group">
+          <label for="regCorreo">Correo electrónico</label>
+          <input type="email" id="regCorreo" autocomplete="email" placeholder="correo@ejemplo.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regContrasena">Contraseña</label>
+          <div class="password-field">
+            <input type="password" id="regContrasena" autocomplete="new-password" placeholder="Crea una contraseña" required>
+            <button class="password-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false" data-toggle-pass="regContrasena"></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="modalRegistro" data-reset-form="formRegistro">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Registrarme</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Ventana modal de inicio de sesión -->
+  <div class="modal-overlay" id="modalLogin" aria-hidden="true">
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="modal-close" type="button" aria-label="Cerrar" data-close-modal="modalLogin" data-reset-form="formLogin">×</button>
+      <span class="eyebrow">BIENVENIDO</span>
+      <h2 id="login-title">Iniciar sesión</h2>
+      <p class="modal-intro">Ingresa con el correo y la contraseña de tu cuenta.</p>
+
+      <form id="formLogin">
+        <div class="form-group">
+          <label for="loginUsuario">Correo electrónico</label>
+          <input type="email" id="loginUsuario" autocomplete="username" placeholder="correo@ejemplo.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginContrasena">Contraseña</label>
+          <div class="password-field">
+            <input type="password" id="loginContrasena" autocomplete="current-password" placeholder="Tu contraseña" required>
+            <button class="password-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false" data-toggle-pass="loginContrasena"></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="modalLogin" data-reset-form="formLogin">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Ingresar</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Ventana modal para registro de reportes ciudadanos -->
+  <div class="modal-overlay" id="modalReporte" aria-hidden="true">
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="reporte-title">
+      <button class="modal-close" type="button" aria-label="Cerrar" data-close-modal="modalReporte" data-reset-form="formSolicitud">×</button>
+      <span class="eyebrow">SERVICIOS PÚBLICOS</span>
+      <h2 id="reporte-title">Nuevo reporte urbano</h2>
+      <p class="modal-intro">Describe el problema y señala dónde ocurre.</p>
+
+      <form id="formSolicitud">
+        <div class="form-group">
+          <label for="tipoReporte">Tipo de falla / servicio</label>
+          <select id="tipoReporte" required>
+            <option value="Bacheo">Bacheo de vialidad</option>
+            <option value="Luminaria">Falla de luminaria / alumbrado</option>
+            <option value="Otros">Otros servicios públicos</option>
+          </select>
+        </div>
+        <div class="form-group" id="grupo-gravedad">
+          <label for="gravedadBacheo">Nivel de gravedad del bache</label>
+          <select id="gravedadBacheo">
+            <option value="Bajo">Bajo (agrietamiento superficial)</option>
+            <option value="Medio">Medio (desgaste considerable)</option>
+            <option value="Alto">Alto (riesgo vehicular / profundo)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="descReporte">Descripción detallada</label>
+          <textarea id="descReporte" rows="3" placeholder="Describe el problema..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="dirReporte">Ubicación / dirección exacta</label>
+          <input type="text" id="dirReporte" placeholder="Calle, número o referencias" required>
+        </div>
+        <div class="form-group hidden" id="grupo-entre-calles">
+          <label for="entreCalles">¿Entre qué calles se ubica?</label>
+          <input type="text" id="entreCalles" placeholder="Ej. Entre Hidalgo y Morelos">
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="modalReporte" data-reset-form="formSolicitud">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Enviar reporte</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Ventana modal para solicitud de constancia domiciliaria -->
+  <div class="modal-overlay" id="modalConstancia" aria-hidden="true">
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="constancia-title">
+      <button class="modal-close" type="button" aria-label="Cerrar" data-close-modal="modalConstancia" data-reset-form="formConstancia">×</button>
+      <span class="eyebrow">TRÁMITES</span>
+      <h2 id="constancia-title">Constancia domiciliaria</h2>
+      <p class="modal-intro">Confirma tus datos para generar el comprobante.</p>
+
+      <form id="formConstancia">
+        <div class="form-group">
+          <label for="constCalle">Dirección / calle</label>
+          <input type="text" id="constCalle" placeholder="Calle, número y colonia" required>
+        </div>
+        <div class="form-group">
+          <label for="constMotivo">Motivo de la solicitud</label>
+          <select id="constMotivo" required>
+            <option value="Trámite Laboral / Empleo">Trámite laboral / empleo</option>
+            <option value="Apertura de Cuenta Bancaria">Apertura de cuenta bancaria</option>
+            <option value="Inscripción Escolar">Inscripción escolar</option>
+            <option value="Trámite Oficial / Gubernamental">Trámite oficial / gubernamental</option>
+            <option value="Otros fines personales">Otros fines personales</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="modalConstancia" data-reset-form="formConstancia">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Generar constancia</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Ventana modal para alta y edición de integrantes COPACI -->
+  <div class="modal-overlay" id="modalIntegrante" aria-hidden="true">
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="integrante-title">
+      <button class="modal-close" type="button" aria-label="Cerrar" data-close-modal="modalIntegrante" data-reset-form="formIntegrante">×</button>
+      <span class="eyebrow">CUENTAS DEL COMITÉ</span>
+      <h2 id="integrante-title">Agregar integrante</h2>
+      <p class="modal-intro">El administrador controla las cuentas del personal COPACI.</p>
+
+      <form id="formIntegrante">
+        <input type="hidden" id="integranteId">
+        <div class="form-group">
+          <label for="integranteNombre">Nombre completo</label>
+          <input id="integranteNombre" type="text" required placeholder="Nombre del integrante">
+        </div>
+        <div class="form-group">
+          <label for="integranteCorreo">Correo electrónico</label>
+          <input id="integranteCorreo" type="email" required placeholder="correo@ejemplo.com">
+        </div>
+        <div class="form-group">
+          <label for="integranteClave">Contraseña <span class="optional-label">(obligatoria al crear; opcional al editar)</span></label>
+          <div class="password-field">
+            <input id="integranteClave" type="password" autocomplete="new-password" placeholder="Nueva contraseña">
+            <button class="password-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false" data-toggle-pass="integranteClave"></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="modalIntegrante" data-reset-form="formIntegrante">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar cuenta</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Pie de página institucional -->
+  <footer>
+    <p>©2026 - Gestión ciudadana - VIAR - COPACI Granjas Guadalupe</p>
+  </footer>
+</body>
+</html>
